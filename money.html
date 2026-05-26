@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TheVrossBy - Pedro</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:#f4f7fb;
+    color:#333;
+    line-height:1.6;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(135deg,yellow,orange);
+    color:white;
+    padding:1rem 0;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:bold;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:2rem;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    opacity:0.8;
+}
+
+.cta-button{
+    background:#ff6b35;
+    padding:0.8rem 1.5rem;
+    border-radius:30px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.cta-button:hover{
+    background:#e55a2b;
+    transform:translateY(-2px);
+}
+
+/* SLIDER */
+.slider-header{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+}
+
+.slides{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:1s;
+}
+
+.slides.active{
+    opacity:1;
+}
+
+.slides img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(50%);
+}
+
+.slide-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    z-index:2;
+}
+
+.slide-text h1{
+    font-size:4rem;
+    margin-bottom:1rem;
+}
+
+.slide-text p{
+    font-size:1.3rem;
+}
+
+/* FORM */
+.form-section{
+    padding:80px 0;
+    background:linear-gradient(145deg,yellow,green);
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.5rem;
+    color:#1e3d72;
+    margin-bottom:3rem;
+}
+
+.form-container{
+    max-width:900px;
+    margin:auto;
+    background:linear-gradient(145deg,white,white);
+    border-radius:25px;
+    padding:3rem;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,0.1);
+    border:3px solid #2c5aa0;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:2rem;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:0.5rem;
+    font-weight:600;
+    color:#1e3d72;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:1rem;
+    border:2px solid #dbe4ff;
+    border-radius:12px;
+    background:white;
+    font-size:1rem;
+    transition:0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    outline:none;
+    border-color:#2c5aa0;
+    transform:scale(1.02);
+    box-shadow:0 0 10px rgba(44,90,160,0.2);
+}
+
+/* FOTO */
+#preview{
+    max-width:150px;
+    display:none;
+    border-radius:15px;
+    margin-top:20px;
+    border:4px solid #2c5aa0;
+}
+
+/* BUTTON */
+.submit-btn{
+    width:100%;
+    padding:1.2rem;
+    margin-top:2rem;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#2c5aa0,#1e3d72);
+    color:white;
+    font-size:1.1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* SUCCESS */
+.success-message{
+    display:none;
+    background:#d4edda;
+    color:#155724;
+    padding:2rem;
+    border-radius:15px;
+    text-align:center;
+    margin-bottom:2rem;
+}
+
+/* BERITA */
+.news-section{
+    padding:80px 0;
+    background:linear-gradient(145deg,green,beige);
+}
+
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:2rem;
+}
+
+.news-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.news-card:hover{
+    transform:translateY(-10px);
+}
+
+.news-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.news-content{
+    padding:1.5rem;
+}
+
+.news-date{
+    color:#ff6b35;
+    font-weight:bold;
+    margin-bottom:1rem;
+}
+
+/* wow */
+.teacher-section{
+    padding:80px 0;
+    background:linear-gradient(145deg,beige,orange);
+}
+
+.Staff-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:2rem;
+}
+
+.Staff-card{
+    background:#f8f9fa;
+    border-radius:20px;
+    overflow:hidden;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.Staff-card:hover{
+    transform:translateY(-10px);
+}
+
+.Staff-card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.Staff-card h3{
+    margin-top:1rem;
+    color:#1e3d72;
+}
+
+/* PROGRAM */
+.program-section{
+    padding:80px 0;
+    background:linear-gradient(145deg,orange,magenta); 
+}
+
+.program-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:2rem;
+}
+
+.program-card{
+    background:white;
+    padding:2rem;
+    border-radius:20px;
+    text-align:center;
+    transition:0.3s;
+    box-shadow:0 10px 20px rgba(0,0,0,0.08);
+}
+
+.program-card:hover{
+    transform:translateY(-10px);
+}
+
+/* INFO */
+.info-section{
+    padding:80px 0;
+    background:linear-gradient(magenta,#1e293b);
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:2rem;
+}
+
+.info-card{
+    background:#f8f9fa;
+    padding:2rem;
+    border-radius:20px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.info-card:hover{
+    transform:translateY(-10px);
+}
+
+/* FOOTER */
+footer{
+    background:#1e293b;
+    color:white;
+    text-align:center;
+    padding:3rem 1rem;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .slide-text h1{
+        font-size:2.2rem;
+    }
+
+    .slide-text p{
+        font-size:1rem;
+    }
+
+    .slider-header{
+        height:70vh;
+    }
+
+    .form-container{
+        padding:1.5rem;
+    }
+
+    .section-title{
+        font-size:2rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+<div class="container">
+
+<nav>
+
+<div class="logo">TheVross</div>
+
+<ul class="nav-links">
+<li><a href="#form">Daftar</a></li>
+<li><a href="#berita">Berita</a></li>
+<li><a href="#guru">Staff</a></li>
+<li><a href="#program">Program Cafe</a></li>
+<li><a href="#info">Info</a></li>
+</ul>
+
+<a href="#form" class="cta-button">
+Daftar Sekarang
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<!-- SLIDER -->
+<section class="slider-header">
+
+<div class="slides active">
+<img src="img/coffee 1.jpeg">
+
+<div class="slide-text">
+<h1>The Vross Ala pedro</h1>
+<p>Tempat Cocok Buat Bertemu Dan Berteman</p>
+
+</div>
+</div>
+<div class="slides">
+<img src="img/coffee 2.jpeg" alt="">
+
+<div class="slide-text">
+<h1>Tempat Yang indah</h1>
+<p>Santai sambil melihat alam yang indah sekali lewat jendela</p>
+</div>
+
+</div>
+
+<div class="slides">
+<img src="img/coffee3.jpeg" alt="">
+
+<div class="slide-text">
+<h1>Makanan Yang Enak</h1>
+<p>Makannya Lezat Untuk Hari Yang Menyedikan Atau Hari Yang Menyenangkan </p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="form">
+
+<div class="container">
+
+<h2 class="section-title">
+ Pendaftaran Membership
+</h2>
+
+<div class="form-container">
+
+<div id="successMessage" class="success-message">
+
+<h3>✅ Pendaftaran Berhasil!</h3>
+
+<p>Terima kasih telah mendaftar.</p>
+
+<p>No Member:
+<strong id="regNumber"></strong>
+</p>
+
+</div>
+
+<form id="registrationForm">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Nama Lengkap *</label>
+<input type="text" id="nama" required>
+</div>
+
+<div class="form-group">
+<label>Umur *</label>
+<input type="text" id="nisn" maxlength="10" required>
+</div>
+
+<div class="form-group">
+<label>Tempat Lahir *</label>
+<input type="text" id="tempatLahir" required>
+</div>
+
+<div class="form-group">
+<label>Tanggal Lahir *</label>
+<input type="date" id="tanggalLahir" required>
+</div>
+
+<div class="form-group">
+<label>Jenis Kelamin *</label>
+<select id="jenisKelamin" required>
+<option value="">Pilih</option>
+<option>Laki-laki</option>
+<option>Perempuan</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Alamat *</label>
+<input type="text" id="alamat" required>
+</div>
+
+<div class="form-group">
+<label>No WhatsApp *</label>
+<input type="tel" id="noTelp" placeholder="08xxxxxxxxxx" required>
+</div>
+
+<div class="form-group">
+<label> makanan favorit?*</label>
+<input type="text" id="asalSD" required>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" id="email">
+</div>
+
+<div class="form-group">
+<label>Pilih Tingkat Membership*</label>
+<select id="programSelect" required>
+<option value="">Pilih Tingkat</option>
+<option>Reguler</option>
+<option>Gold</option>
+<option>Platinum</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Upload Foto untuk kartu member *</label>
+<input type="file" id="foto" accept="image/*" required>
+</div>
+
+</div>
+
+<div style="text-align:center;">
+<img id="preview">
+</div>
+
+<div style="margin-top:20px;">
+<label>
+<input type="checkbox" id="agree">
+Saya menyetujui data yang diisi benar
+</label>
+</div>
+
+<button type="submit" class="submit-btn">
+📝 Kirim Pendaftaran Membership
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BERITA -->
+<section class="news-section" id="berita">
+
+<div class="container">
+
+<h2 class="section-title">
+📰 Berita Cafe
+</h2>
+
+<div class="news-grid">
+
+<div class="news-card">
+
+<img src="/Users/raffaelgunadi/Downloads/coding kls 8 genap/img/coffee.avif">
+
+<div class="news-content">
+
+<div class="news-date">
+12 july 2024
+</div>
+
+<h3>Grang Opening Cafe TheVross</h3>
+
+<p>
+Selamat kepada Bapak Pedro dan Bapak Raffael Atas Grand Opening Cafe TheVross
+</p>
+
+</div>
+
+</div>
+
+<div class="news-card">
+
+<img src="/Users/raffaelgunadi/Downloads/coding kls 8 genap/img/cafe.jpg">
+
+<div class="news-content">
+
+<div class="news-date">
+12 july 2026
+</div>
+
+<h3>Celebrasi Annivesary Cafe</h3>
+
+<p>
+Sejak 2024 tanggal 12 july 2024 Dimulai oleh Bapak Pedro dan Raffael dan mereka bikin restaurant ini.
+</p>
+
+</div>
+
+</div>
+
+<div class="news-card">
+
+<img src="/Users/raffaelgunadi/Downloads/coding kls 8 genap/img/chef juna.jpeg">
+
+<div class="news-content">
+
+<div class="news-date">
+13 Maret 2026
+</div>
+
+<h3>Celebrasi terima kasih untuk Chef Juna</h3>
+
+<p>
+ Terima kasih Chef Juna untuk jadi inspirasi untuk restaurant ini.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Staff -->
+<section class="teacher-section" id="guru">
+
+<div class="container">
+
+<h2 class="section-title">
+  ☕️Staff Cafe The VROSS
+</h2>
+
+<div class="Staff-grid">
+
+<div class="Staff-card">
+<h3>Pak.Gilbert,Pak.Dave,Ko.Wallden,dll</h3>
+<p>kasir</p>
+</div>
+
+<div class="Staff-card">
+<h3>KKE.Pedro,KK.Kenzo,Koki.Eshan,dll</h3>
+<p>Koki</p>
+</div>
+<div class="Staff-card">
+<h3>Pak.Kenzhu,Pak.Gunadi</h3>
+<p>Manager</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROGRAM -->
+<section class="program-section" id="program">
+
+<div class="container">
+
+<h2 class="section-title">
+ 👏🏻Tentang Kami👏🏻
+</h2>
+
+<div class="program-grid">
+
+<div class="program-card">
+<h3>Tempat Bersih</h3>
+<p>Serta dengan ruangan VIP dan VVIP</p>
+</div>
+
+<div class="program-card">
+<h3>❤️Staff</h3>
+<p>Staffnya sopan,lucu,dan baik</p>
+</div>
+
+<div class="program-card">
+<h3>☕️makanan🍕</h3>
+<p>makanan yang pakai cinta yang banyak sekali</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INFO -->
+<section class="info-section" id="info">
+
+<div class="container">
+
+<h2 class="section-title">
+kenapa milih theVross
+</h2>
+
+<div class="info-grid">
+
+<div class="info-card">
+<h3>☕️Makanannya</h3>
+<p>Makannya Lezat-lezat semua.</p>
+</div>
+
+<div class="info-card">
+<h3>🏆 Pemenang Penghargaan Makanan Terlezat</h3>
+<p>Penghargaan untuk makanan Terlezat di tahun 2025.</p>
+</div>
+
+<div class="info-card">
+<h3>🪑 Tempat</h3>
+<p>Tempatnya Nyaman toilet bersih kursi-kursi yang nyaman.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+<div class="container">
+
+<h3>Cafe TheVross</h3>
+
+<p>
+📍 Palembang, Sumatra Selatan
+<br><br>
+📞 0808-2492-0500
+<br><br>
+✉️ info@TheVross.PGDGW.id
+</p>
+
+</div>
+
+</footer>
+
+<script>
+
+/* SLIDER */
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slides");
+
+function showSlides(){
+
+slides.forEach(slide=>{
+slide.classList.remove("active");
+});
+
+slideIndex++;
+
+if(slideIndex > slides.length){
+slideIndex = 1;
+}
+
+slides[slideIndex-1].classList.add("active");
+
+setTimeout(showSlides,4000);
+
+}
+
+showSlides();
+
+/* PREVIEW FOTO */
+document.getElementById("foto").addEventListener("change",function(e){
+
+const file=e.target.files[0];
+
+if(file){
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+const preview=document.getElementById("preview");
+
+preview.src=e.target.result;
+
+preview.style.display="block";
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+/* SUBMIT FORM */
+const form=document.getElementById("registrationForm");
+
+form.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const nisn=document.getElementById("nisn").value;
+
+const phone=document.getElementById("noTelp").value;
+
+if(!/^[0-9]+$/.test(nisn)){
+alert("Umur harus angka!");
+return;
+}
+
+if(!/^08[0-9]{8,12}$/.test(phone)){
+alert("Nomor WhatsApp tidak valid!");
+return;
+}
+
+if(!document.getElementById("agree").checked){
+alert("Harap centang persetujuan!");
+return;
+}
+
+const reg="TheCafe"+Date.now();
+
+document.getElementById("regNumber").textContent=reg;
+
+document.getElementById("successMessage").style.display="block";
+
+form.reset();
+
+document.getElementById("preview").style.display="none";
+
+window.scrollTo({
+top:document.getElementById("successMessage").offsetTop-100,
+behavior:'smooth'
+});
+
+});
+
+</script>
+
+</body>
+</html>
